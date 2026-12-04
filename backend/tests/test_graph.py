@@ -69,6 +69,86 @@ class TestCircularDependencies:
         cycles = find_circular_dependencies(G)
         assert len(cycles) == 0
 
+    def test_simple_cycle(self):
+        """A -> B -> A forms a simple 2-node cycle."""
+        files = {
+            "src/A.ts": _make_file("src/A.ts", imports=["src/B.ts"]),
+            "src/B.ts": _make_file("src/B.ts", imports=["src/A.ts"]),
+        }
+        G = build_graph(files)
+        cycles = find_circular_dependencies(G)
+        assert len(cycles) == 1
+        cycle = cycles[0]
+        assert len(cycle) == 2
+        assert set(cycle) == {"src/A.ts", "src/B.ts"}
+
+    def test_complex_cycle(self):
+        """A -> B -> C -> A forms a 3-node cycle."""
+        files = {
+            "src/A.ts": _make_file("src/A.ts", imports=["src/B.ts"]),
+            "src/B.ts": _make_file("src/B.ts", imports=["src/C.ts"]),
+            "src/C.ts": _make_file("src/C.ts", imports=["src/A.ts"]),
+        }
+        G = build_graph(files)
+        cycles = find_circular_dependencies(G)
+        assert len(cycles) == 1
+        assert len(cycles[0]) == 3
+        assert set(cycles[0]) == {"src/A.ts", "src/B.ts", "src/C.ts"}
+
+    def test_self_reference(self):
+        """A imports itself — a 1-node cycle."""
+        files = {
+            "src/A.ts": _make_file("src/A.ts", imports=["src/A.ts"]),
+        }
+        G = build_graph(files)
+        cycles = find_circular_dependencies(G)
+        assert len(cycles) == 1
+        assert cycles[0] == ["src/A.ts"]
+
+    def test_no_cycle_linear(self):
+        """A -> B -> C -> D — a linear chain, no cycle."""
+        files = {
+            "src/A.ts": _make_file("src/A.ts", imports=["src/B.ts"]),
+            "src/B.ts": _make_file("src/B.ts", imports=["src/C.ts"]),
+            "src/C.ts": _make_file("src/C.ts", imports=["src/D.ts"]),
+            "src/D.ts": _make_file("src/D.ts"),
+        }
+        G = build_graph(files)
+        cycles = find_circular_dependencies(G)
+        assert len(cycles) == 0
+
+    def test_multiple_independent_cycles(self):
+        """A <-> B and C <-> D are two separate cycles."""
+        files = {
+            "src/A.ts": _make_file("src/A.ts", imports=["src/B.ts"]),
+            "src/B.ts": _make_file("src/B.ts", imports=["src/A.ts"]),
+            "src/C.ts": _make_file("src/C.ts", imports=["src/D.ts"]),
+            "src/D.ts": _make_file("src/D.ts", imports=["src/C.ts"]),
+        }
+        G = build_graph(files)
+        cycles = find_circular_dependencies(G)
+        assert len(cycles) == 2
+        cycle_sets = [frozenset(c) for c in cycles]
+        assert frozenset({"src/A.ts", "src/B.ts"}) in cycle_sets
+        assert frozenset({"src/C.ts", "src/D.ts"}) in cycle_sets
+
+    def test_deterministic_cycle_order(self):
+        """find_circular_dependencies returns the same result on repeated calls."""
+        files = {
+            "src/A.ts": _make_file("src/A.ts", imports=["src/B.ts"]),
+            "src/B.ts": _make_file("src/B.ts", imports=["src/C.ts"]),
+            "src/C.ts": _make_file("src/C.ts", imports=["src/A.ts"]),
+            "src/D.ts": _make_file("src/D.ts", imports=["src/E.ts"]),
+            "src/E.ts": _make_file("src/E.ts", imports=["src/D.ts"]),
+        }
+        G = build_graph(files)
+        cycles_first = find_circular_dependencies(G)
+        cycles_second = find_circular_dependencies(G)
+        # Same number and same content on each call
+        assert len(cycles_first) == len(cycles_second)
+        for c1, c2 in zip(cycles_first, cycles_second):
+            assert set(c1) == set(c2)
+
 
 class TestComputeImpact:
     def setup_chain(self):

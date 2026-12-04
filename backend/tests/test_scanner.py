@@ -413,3 +413,62 @@ class TestAliasResolution:
         # Both relative and alias imports should resolve
         assert "src/utils/helper.ts" in app.imports
         assert "src/services/AuthService.ts" in app.imports
+
+
+class TestDuplicateFilenameResolution:
+    """TASK 4: Tests for duplicate filename resolution with context-aware path resolution."""
+    
+    def _make_zip(self, files):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zf:
+            for path, content in files.items():
+                zf.writestr(path, content)
+        return buf.getvalue()
+
+    def test_duplicate_filename_context_aware(self):
+        """Two utils.py files in src/ and tests/, import from src/main.py resolves to src/utils.py"""
+        zip_bytes = self._make_zip({
+            "src/main.py": "from .utils import helper",
+            "src/utils.py": "def helper(): pass",
+            "tests/utils.py": "def test_helper(): pass",
+        })
+        result = scan_zip_archive(zip_bytes)
+        main = result.get("src/main.py")
+        assert main is not None
+        assert "src/utils.py" in main.imports, "Should resolve to src/utils.py, not tests/utils.py"
+        assert "tests/utils.py" not in main.imports
+
+    def test_relative_import_duplicate(self):
+        """from . import helper with pkg/sub/helper.py and pkg/helper.py present"""
+        all_paths = {
+            "pkg/sub/module.py",
+            "pkg/sub/helper.py",
+            "pkg/helper.py",
+        }
+        result = resolve_import(".helper", "pkg/sub/module.py", all_paths)
+        assert result == "pkg/sub/helper.py", "Should resolve to same directory, not parent"
+
+    def test_ambiguous_absolute(self):
+        """Multiple matches for absolute import, handle gracefully"""
+        all_paths = {
+            "app/utils.py",
+            "lib/utils.py",
+            "main.py",
+        }
+        # Absolute import "utils" - try to resolve
+        result = resolve_import("utils", "main.py", all_paths)
+        # Should return one of them or None, but not crash
+        assert result in ["app/utils.py", "lib/utils.py", None] or result is None
+
+    def test_nested_directories_no_basename_match(self):
+        """Realistic nested scenario with Button.tsx in multiple directories"""
+        zip_bytes = self._make_zip({
+            "src/components/Button.tsx": "export const Button = () => {};",
+            "src/ui/Button.tsx": "export const UIButton = () => {};",
+            "src/components/LoginForm.tsx": "import { UIButton } from '../ui/Button';",
+        })
+        result = scan_zip_archive(zip_bytes)
+        login_form = result.get("src/components/LoginForm.tsx")
+        assert login_form is not None
+        assert "src/ui/Button.tsx" in login_form.imports, "Should resolve via full path, not basename"
+        assert "src/components/Button.tsx" not in login_form.imports
