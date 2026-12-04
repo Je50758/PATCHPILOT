@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATCHPILOT — Repository Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'impact-changed': '#8B5CF6',
+        'impact-direct': '#F97316',
+        'impact-indirect': '#F59E0B',
+        'impact-broken': '#EF4444',
+        'status-success': '#10B981',
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3AED',
+        'light-on-primary-container': '#EDE0FF',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#57DFFE',
+        'light-on-secondary-container': '#006172',
+        'light-tertiary': '#3838C6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5254DF',
+        'light-on-tertiary-container': '#E5E3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C24',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D7DAE5',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#EBEDFA',
+        'light-surface-container-high': '#E5E8F4',
+        'light-surface-container-highest': '#DFE2EE',
+        'light-on-surface': '#181C24',
+        'light-surface-variant': '#E9DEF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'light-inverse-surface': '#2C3039',
+        'light-inverse-on-surface': '#EEF0FC',
+        'light-inverse-primary': '#D2BBFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#4CD7F6',
+        'dark-on-secondary': '#003640',
+        'dark-secondary-container': '#03B5D3',
+        'dark-on-secondary-container': '#00424E',
+        'dark-tertiary': '#C0C1FF',
+        'dark-on-tertiary': '#1000A9',
+        'dark-tertiary-container': '#5254DF',
+        'dark-on-tertiary-container': '#E5E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F131C',
+        'dark-on-background': '#DFE2EE',
+        'dark-surface': '#0F131C',
+        'dark-surface-dim': '#0F131C',
+        'dark-surface-bright': '#353942',
+        'dark-surface-container-lowest': '#0A0E16',
+        'dark-surface-container-low': '#181C24',
+        'dark-surface-container': '#1C2028',
+        'dark-surface-container-high': '#262A33',
+        'dark-surface-container-highest': '#31353E',
+        'dark-on-surface': '#DFE2EE',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D8',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#DFE2EE',
+        'dark-inverse-on-surface': '#2C3039',
+        'dark-inverse-primary': '#732EE4',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '140ms',
+        'edge-flow': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'edge-flow': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'edge-flow': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <!-- FULL-BLEED ATMOSPHERIC WORKSPACE HERO -->
+  <div class="min-h-[1024px] relative flex flex-col justify-between bg-dark-surface-container-lowest text-dark-on-surface overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Background 3D Dependency Core Visual (replaces the ball) -->
+    <div class="absolute inset-0 pointer-events-none">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDa1EkRKsREktwKbbScqEv54Osb9F7UrmBQ2fKLzhspwgxyvOPQ4SO-Mu5k398lZpBXfbIgdNtspVT1HlffAbUvLyzsyXMmU4ZLS4QnZvPdq40aHq6nw4I2EaL9XwF5X1IPLFd1o1RTSDm3xStacObvcMaLzORncDT2hQr1dLLpe1Uyebj8BepOHW9XfDXNZkieZUad5Bdfo6RLt1zS6Q8jgWCAKDseDKI8Q4M0VQVRd4c8oLm_pc_w8XohZKu" alt="PATCHPILOT 3D dependency core suspended above a circuit island" class="w-full h-full object-cover object-right">
+      <!-- Subtle left-side scrim only, keeping the sunlit upper-right rays and 3D core bright -->
+      <div class="absolute inset-0 bg-gradient-to-r from-dark-surface-container-lowest/80 via-dark-surface-container-lowest/30 to-transparent"></div>
+    </div>
+
+    <!-- FLOATING TOP NAVIGATION BAR (Matches reference composition) -->
+    <header class="relative z-30 h-[64px] px-gutter-xl flex items-center justify-between gap-gutter-lg">
+      <!-- Left: Brand Mark -->
+      <a href="RepositoryOverview.html" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-8 h-8 rounded-full bg-dark-surface-container/80 border border-dark-outline-variant/50 backdrop-blur-md flex items-center justify-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="6" cy="6" r="2.5" stroke="#D2BBFF" stroke-width="2"></circle>
+            <circle cx="18" cy="6" r="2.5" stroke="#4CD7F6" stroke-width="2"></circle>
+            <circle cx="12" cy="18" r="2.5" stroke="#8B5CF6" stroke-width="2"></circle>
+            <path d="M8.2 7.2L15.8 7.2M7.2 8.2L10.8 15.8M16.8 8.2L13.2 15.8" stroke="#958DA1" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <span class="font-headline text-title-md tracking-tight text-dark-on-surface font-semibold whitespace-nowrap">PATCHPILOT</span>
+      </a>
+
+      <!-- Center: Clean Nav Links with Active Underline -->
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+        <a href="RepositoryOverview.html" class="relative py-2 font-label text-label-md text-dark-on-surface whitespace-nowrap">
+          <span>Overview</span>
+          <span class="absolute left-0 right-0 bottom-0 h-0.5 rounded-full bg-dark-secondary"></span>
+        </a>
+        <a href="../dependency-graph/DependencyGraphWorkspace.html" class="py-2 font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap">Dependency Graph</a>
+        <a href="../file-inspector/FileInspectionView.html" class="py-2 font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap">File Inspector</a>
+        <a href="../pr-impact/PullRequestImpact.html" class="py-2 font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap">PR Impact</a>
+      </nav>
+
+      <!-- Right: Repo Badge + Search + Pill CTA -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <div class="flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-dark-surface-container/75 backdrop-blur-md border border-dark-outline-variant/40">
+          <span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+          <span class="font-mono text-mono-xs text-dark-on-surface whitespace-nowrap">patchpilot-demo · main</span>
+        </div>
+        <button type="button" aria-label="Search repository" class="w-9 h-9 rounded-full bg-dark-surface-container/75 backdrop-blur-md border border-dark-outline-variant/40 flex items-center justify-center text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+        </button>
+        <a href="../dependency-graph/DependencyGraphWorkspace.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2 rounded-full bg-dark-surface-container-lowest/90 border border-dark-outline-variant/50 text-dark-on-surface hover:border-dark-secondary font-label text-label-md whitespace-nowrap">
+          <span class="font-label text-label-md">Open Graph</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- CENTER HERO CONTENT (Asymmetric Left Typography + Right 3D Core) -->
+    <main class="relative z-20 flex-1 max-w-[1360px] w-full mx-auto px-gutter-xl flex items-center justify-between gap-gutter-xl">
+      <div class="max-w-xl space-y-gutter-lg py-section">
+        <!-- Eyebrow Pill -->
+        <div class="inline-flex items-center gap-2 px-gutter-md py-1 rounded-full bg-dark-surface-container/75 backdrop-blur-md border border-dark-outline-variant/40">
+          <span class="w-1.5 h-1.5 rounded-full bg-dark-secondary"></span>
+          <span class="font-mono text-mono-xs uppercase tracking-wider text-dark-on-surface-variant">Codebase Intelligence</span>
+        </div>
+
+        <!-- Display Headline with Accent Highlight -->
+        <h1 class="font-headline text-[52px] leading-tight tracking-tight font-semibold text-dark-on-surface">
+          A Deeper<br>
+          Perspective<br>
+          <span class="text-dark-secondary">on Code Impact.</span>
+        </h1>
+
+        <!-- Concise Description -->
+        <p class="font-body text-[15px] leading-relaxed text-dark-on-surface-variant max-w-md text-pretty">
+          Map every module dependency in <span class="font-mono text-dark-on-surface">patchpilot-demo</span>, trace blast radius across services, and catch breaking signature changes before they merge.
+        </p>
+
+        <!-- Dual Action Row -->
+        <div class="flex items-center gap-gutter-lg pt-gutter-sm">
+          <a href="../dependency-graph/DependencyGraphWorkspace.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-3 rounded-full bg-dark-secondary text-dark-on-secondary hover:opacity-90 font-label text-label-lg font-semibold whitespace-nowrap transition-opacity">
+            <span data-design-text-token="label-lg">Explore Graph</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="../pr-impact/PullRequestImpact.html" class="inline-flex items-center gap-gutter-sm text-dark-on-surface hover:text-dark-secondary font-label text-label-md transition-colors whitespace-nowrap">
+            <span class="w-9 h-9 rounded-full border border-dark-outline-variant/60 bg-dark-surface-container/60 backdrop-blur-md flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+            </span>
+            <span>Inspect PR #142 Impact</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right-Edge Vertical Step Rail (01 / 02 / 03 / 04) -->
+      <aside aria-label="Workspace views" class="hidden lg:flex flex-col items-center gap-gutter-md py-gutter-md px-2.5 rounded-full bg-dark-surface-container-lowest/85 backdrop-blur-md border border-dark-outline-variant/50">
+        <a href="RepositoryOverview.html" class="flex flex-col items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-dark-secondary"></span>
+          <span class="font-mono text-mono-xs text-dark-on-surface">01</span>
+        </a>
+        <a href="../dependency-graph/DependencyGraphWorkspace.html" class="font-mono text-mono-xs text-dark-on-surface-variant hover:text-dark-on-surface">02</a>
+        <a href="../file-inspector/FileInspectionView.html" class="font-mono text-mono-xs text-dark-on-surface-variant hover:text-dark-on-surface">03</a>
+        <a href="../pr-impact/PullRequestImpact.html" class="font-mono text-mono-xs text-dark-on-surface-variant hover:text-dark-on-surface">04</a>
+      </aside>
+    </main>
+
+    <!-- BOTTOM GLASSMORPHIC 4-ITEM FEATURE DOCK (Matches reference bottom bar) -->
+    <footer class="relative z-20 max-w-[1360px] w-full mx-auto px-gutter-xl pb-gutter-xl">
+      <div class="grid grid-cols-4 gap-gutter-md p-gutter-lg rounded-xl bg-dark-surface-container/65 backdrop-blur-md border border-dark-outline-variant/40">
+        <a href="../dependency-graph/DependencyGraphWorkspace.html" class="flex items-center gap-gutter-md px-gutter-sm hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[22px] text-dark-secondary shrink-0" aria-hidden="true">hub</span>
+          <div>
+            <div class="font-label text-label-md text-dark-on-surface">15 Indexed Modules</div>
+            <div class="font-mono text-mono-xs text-dark-outline">6 cluster boundaries</div>
+          </div>
+        </a>
+
+        <a href="../dependency-graph/DependencyGraphWorkspace.html" class="flex items-center gap-gutter-md px-gutter-sm border-l border-dark-outline-variant/30 hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[22px] text-dark-primary shrink-0" aria-hidden="true">share</span>
+          <div>
+            <div class="font-label text-label-md text-dark-on-surface">20 Mapped Edges</div>
+            <div class="font-mono text-mono-xs text-dark-outline">0 circular cycles</div>
+          </div>
+        </a>
+
+        <a href="../file-inspector/FileInspectionView.html" class="flex items-center gap-gutter-md px-gutter-sm border-l border-dark-outline-variant/30 hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[22px] text-impact-direct shrink-0" aria-hidden="true">shield_lock</span>
+          <div>
+            <div class="font-label text-label-md text-dark-on-surface">AuthService.ts Hub</div>
+            <div class="font-mono text-mono-xs text-dark-outline">4 dependents · 3 imports</div>
+          </div>
+        </a>
+
+        <a href="../pr-impact/PullRequestImpact.html" class="flex items-center gap-gutter-md px-gutter-sm border-l border-dark-outline-variant/30 hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[22px] text-status-success shrink-0" aria-hidden="true">verified</span>
+          <div>
+            <div class="font-label text-label-md text-dark-on-surface">Analysis Complete</div>
+            <div class="font-mono text-mono-xs text-dark-outline tabular-nums">Scanned 2m ago · 380ms</div>
+          </div>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

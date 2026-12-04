@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "hooks": [
+    {
+      "name": "TypeScript Check on Save",
+      "event": "file_save",
+      "pattern": "frontend/src/**/*.{ts,tsx}",
+      "command": "cd frontend && npx tsc --noEmit 2>&1 | head -20",
+      "description": "Run TypeScript type check when frontend files are saved"
+    }
+  ]
+}

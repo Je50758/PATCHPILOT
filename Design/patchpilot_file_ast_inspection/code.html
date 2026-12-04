@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATCHPILOT — File &amp; AST Inspection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'impact-changed': '#8B5CF6',
+        'impact-direct': '#F97316',
+        'impact-indirect': '#F59E0B',
+        'impact-broken': '#EF4444',
+        'status-success': '#10B981',
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3AED',
+        'light-on-primary-container': '#EDE0FF',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#57DFFE',
+        'light-on-secondary-container': '#006172',
+        'light-tertiary': '#3838C6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5254DF',
+        'light-on-tertiary-container': '#E5E3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C24',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D7DAE5',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#EBEDFA',
+        'light-surface-container-high': '#E5E8F4',
+        'light-surface-container-highest': '#DFE2EE',
+        'light-on-surface': '#181C24',
+        'light-surface-variant': '#E9DEF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'light-inverse-surface': '#2C3039',
+        'light-inverse-on-surface': '#EEF0FC',
+        'light-inverse-primary': '#D2BBFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#4CD7F6',
+        'dark-on-secondary': '#003640',
+        'dark-secondary-container': '#03B5D3',
+        'dark-on-secondary-container': '#00424E',
+        'dark-tertiary': '#C0C1FF',
+        'dark-on-tertiary': '#1000A9',
+        'dark-tertiary-container': '#5254DF',
+        'dark-on-tertiary-container': '#E5E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F131C',
+        'dark-on-background': '#DFE2EE',
+        'dark-surface': '#0F131C',
+        'dark-surface-dim': '#0F131C',
+        'dark-surface-bright': '#353942',
+        'dark-surface-container-lowest': '#0A0E16',
+        'dark-surface-container-low': '#181C24',
+        'dark-surface-container': '#1C2028',
+        'dark-surface-container-high': '#262A33',
+        'dark-surface-container-highest': '#31353E',
+        'dark-on-surface': '#DFE2EE',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D8',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#DFE2EE',
+        'dark-inverse-on-surface': '#2C3039',
+        'dark-inverse-primary': '#732EE4',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '140ms',
+        'edge-flow': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'edge-flow': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'edge-flow': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .atmospheric-bg {
+      background-color: #0A0E16;
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(76, 215, 246, 0.10), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(139, 92, 246, 0.08), transparent 45%);
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col atmospheric-bg text-dark-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- SHARED FLOATING-STYLE TOP NAVIGATION BAR -->
+    <header class="h-[60px] shrink-0 px-gutter-xl bg-dark-surface-container-low/80 backdrop-blur-md border-b border-dark-outline-variant/40 flex items-center justify-between gap-gutter-lg z-30">
+      <a href="../repo-overview/RepositoryOverview.html" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-8 h-8 rounded-full bg-dark-surface-container border border-dark-outline-variant/50 flex items-center justify-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="6" cy="6" r="2.5" stroke="#D2BBFF" stroke-width="2"></circle>
+            <circle cx="18" cy="6" r="2.5" stroke="#4CD7F6" stroke-width="2"></circle>
+            <circle cx="12" cy="18" r="2.5" stroke="#8B5CF6" stroke-width="2"></circle>
+            <path d="M8.2 7.2L15.8 7.2M7.2 8.2L10.8 15.8M16.8 8.2L13.2 15.8" stroke="#958DA1" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <span class="font-headline text-title-md tracking-tight text-dark-on-surface font-semibold whitespace-nowrap">PATCHPILOT</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+        <a href="../repo-overview/RepositoryOverview.html" class="py-2 font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap">Overview</a>
+        <a href="../dependency-graph/DependencyGraphWorkspace.html" class="py-2 font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap">Dependency Graph</a>
+        <a href="FileInspectionView.html" class="relative py-2 font-label text-label-md text-dark-on-surface whitespace-nowrap">
+          <span>File Inspector</span>
+          <span class="absolute left-0 right-0 bottom-0 h-0.5 rounded-full bg-dark-secondary"></span>
+        </a>
+        <a href="../pr-impact/PullRequestImpact.html" class="py-2 font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap">PR Impact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <div class="flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-dark-surface-container/80 border border-dark-outline-variant/40">
+          <span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+          <span class="font-mono text-mono-xs text-dark-on-surface whitespace-nowrap">patchpilot-demo · main</span>
+        </div>
+        <a href="../dependency-graph/DependencyGraphWorkspace.html" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-dark-secondary text-dark-on-secondary hover:opacity-90 font-label text-label-sm font-semibold whitespace-nowrap">
+          <span>Back to Graph</span>
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">hub</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- CONTEXTUAL SUB-HEADER -->
+    <div class="px-gutter-xl py-gutter-md border-b border-dark-outline-variant/30 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">shield_lock</span>
+        <h1 class="font-mono text-headline-md text-dark-on-surface font-semibold truncate">src/services/AuthService.ts</h1>
+        <span class="px-2.5 py-0.5 rounded-full bg-dark-surface-container/80 text-dark-primary border border-impact-changed/50 font-label text-label-sm whitespace-nowrap">Changed File</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <div class="flex items-center p-1 rounded-full bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant/40">
+          <button id="tabDiffBtn" type="button" class="px-gutter-md py-1 rounded-full bg-dark-secondary text-dark-on-secondary font-label text-label-sm font-semibold whitespace-nowrap">Source Diff</button>
+          <button id="tabAstBtn" type="button" class="px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm whitespace-nowrap">AST Symbol Map</button>
+        </div>
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-1.5 rounded-full bg-dark-surface-container/80 backdrop-blur-md text-dark-on-surface border border-dark-outline-variant/50 hover:border-dark-secondary font-label text-label-md whitespace-nowrap">
+          <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">play_arrow</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Run 5 Related Tests</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN 3-COLUMN INSPECTION LAYOUT -->
+    <div class="flex-1 grid grid-cols-[260px_1fr_320px] min-h-[780px]">
+
+      <!-- LEFT: SYMBOL OUTLINE & AST EXPORTS -->
+      <aside class="bg-dark-surface-container-low/70 backdrop-blur-md border-r border-dark-outline-variant/40 p-gutter-md flex flex-col gap-gutter-lg">
+        <section>
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-dark-outline">Symbol Outline</h2>
+            <span class="font-mono text-mono-xs text-dark-outline tabular-nums">4 exports</span>
+          </div>
+          <div class="space-y-1.5 font-mono text-mono-xs">
+            <button type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-dark-primary-container/20 border border-dark-primary/40 text-dark-on-surface text-left">
+              <span class="flex items-center gap-1.5 truncate"><span class="text-dark-primary">C</span><span class="truncate">AuthService</span></span>
+              <span class="text-dark-outline tabular-nums">L6</span>
+            </button>
+            <button type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-dark-surface-container border border-impact-broken/50 text-dark-on-surface text-left">
+              <span class="flex items-center gap-1.5 truncate"><span class="text-dark-error">ƒ</span><span class="truncate">verifySessionToken()</span></span>
+              <span class="text-dark-error tabular-nums">L11</span>
+            </button>
+            <button type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-dark-surface-container/60 border border-transparent hover:border-dark-outline-variant/40 text-dark-on-surface-variant text-left">
+              <span class="flex items-center gap-1.5 truncate"><span class="text-dark-secondary">ƒ</span><span class="truncate">refreshAuthToken()</span></span>
+              <span class="text-dark-outline tabular-nums">L24</span>
+            </button>
+            <button type="button" class="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-dark-surface-container/60 border border-transparent hover:border-dark-outline-variant/40 text-dark-on-surface-variant text-left">
+              <span class="flex items-center gap-1.5 truncate"><span class="text-dark-secondary">ƒ</span><span class="truncate">revokeSession()</span></span>
+              <span class="text-dark-outline tabular-nums">L37</span>
+            </button>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-dark-outline mb-gutter-sm">File Metrics</h2>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="p-gutter-sm rounded-lg bg-dark-surface-container/80 border border-dark-outline-variant/30">
+              <div class="font-label text-label-sm text-dark-outline">Cyclomatic</div>
+              <div class="font-mono text-title-md text-dark-on-surface tabular-nums">7</div>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-dark-surface-container/80 border border-dark-outline-variant/30">
+              <div class="font-label text-label-sm text-dark-outline">Lines</div>
+              <div class="font-mono text-title-md text-dark-on-surface tabular-nums">48</div>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-dark-surface-container/80 border border-dark-outline-variant/30">
+              <div class="font-label text-label-sm text-dark-outline">Fan-In</div>
+              <div class="font-mono text-title-md text-impact-direct tabular-nums">4</div>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-dark-surface-container/80 border border-dark-outline-variant/30">
+              <div class="font-label text-label-sm text-dark-outline">Fan-Out</div>
+              <div class="font-mono text-title-md text-dark-secondary tabular-nums">3</div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- CENTER: CODE DIFF / AST VIEWER -->
+      <main class="p-gutter-xl overflow-y-auto flex flex-col gap-gutter-md min-w-0">
+        <div class="px-gutter-lg py-gutter-md rounded-xl bg-dark-surface-container/80 backdrop-blur-md border border-impact-broken/50 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-[18px] text-dark-error shrink-0" aria-hidden="true">warning</span>
+            <p class="font-body text-body-sm text-dark-on-surface">
+              Parameter change in <span class="font-mono text-dark-primary">verifySessionToken(token, strictAudience)</span> introduces a required signature check in <span class="font-mono text-dark-error">UserController.ts:19</span>.
+            </p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-dark-surface-container-lowest border border-impact-broken/50 font-mono text-mono-xs text-dark-error shrink-0">1 Breaking Call Site</span>
+        </div>
+
+        <div id="diffPanel" class="rounded-xl border border-dark-outline-variant/40 bg-dark-surface-container-low/85 backdrop-blur-md overflow-hidden">
+          <div class="px-gutter-lg py-gutter-sm bg-dark-surface-container/90 border-b border-dark-outline-variant/40 flex items-center justify-between">
+            <span class="font-mono text-mono-xs text-dark-on-surface-variant">AuthService.ts · Working Tree vs main</span>
+            <span class="font-mono text-mono-xs text-status-success tabular-nums">+6  −2</span>
+          </div>
+          <div class="font-mono text-mono-sm leading-relaxed overflow-x-auto py-gutter-sm">
+            <div class="flex px-gutter-lg py-0.5 text-dark-outline"><span class="w-10 shrink-0 select-none tabular-nums">1</span><span class="text-dark-tertiary">import</span><span class="text-dark-on-surface"> { ApiClient } from &#39;../api/ApiClient&#39;;</span></div>
+            <div class="flex px-gutter-lg py-0.5 text-dark-outline"><span class="w-10 shrink-0 select-none tabular-nums">2</span><span class="text-dark-tertiary">import</span><span class="text-dark-on-surface"> { UserRepository } from &#39;../repositories/UserRepository&#39;;</span></div>
+            <div class="flex px-gutter-lg py-0.5 text-dark-outline"><span class="w-10 shrink-0 select-none tabular-nums">3</span><span class="text-dark-tertiary">import</span><span class="text-dark-on-surface"> { sanitizeToken } from &#39;../utils/Validation&#39;;</span></div>
+            <div class="flex px-gutter-lg py-0.5 text-dark-outline"><span class="w-10 shrink-0 select-none tabular-nums">4</span><span></span></div>
+            <div class="flex px-gutter-lg py-0.5 text-dark-outline"><span class="w-10 shrink-0 select-none tabular-nums">5</span><span class="text-dark-tertiary">export class</span><span class="text-dark-secondary"> AuthService</span><span class="text-dark-on-surface"> {</span></div>
+            <div class="flex px-gutter-lg py-0.5 bg-impact-broken/10 text-dark-outline border-l-2 border-impact-broken"><span class="w-10 shrink-0 select-none text-dark-error tabular-nums">−11</span><span class="text-dark-on-surface-variant">  static async verifySessionToken(token: string) {</span></div>
+            <div class="flex px-gutter-lg py-0.5 bg-status-success/10 text-dark-outline border-l-2 border-status-success"><span class="w-10 shrink-0 select-none text-status-success tabular-nums">+11</span><span class="text-dark-on-surface">  static async verifySessionToken(token: string, strictAudience: boolean) {</span></div>
+            <div class="flex px-gutter-lg py-0.5 text-dark-outline"><span class="w-10 shrink-0 select-none tabular-nums">12</span><span class="text-dark-on-surface">    const clean = sanitizeToken(token);</span></div>
+            <div class="flex px-gutter-lg py-0.5 bg-status-success/10 text-dark-outline border-l-2 border-status-success"><span class="w-10 shrink-0 select-none text-status-success tabular-nums">+13</span><span class="text-dark-on-surface">    if (strictAudience &amp;&amp; !clean.startsWith(&#39;pp_&#39;)) throw new Error(&#39;Invalid scope&#39;);</span></div>
+            <div class="flex px-gutter-lg py-0.5 text-dark-outline"><span class="w-10 shrink-0 select-none tabular-nums">14</span><span class="text-dark-on-surface">    return ApiClient.post(&#39;/auth/verify&#39;, { token: clean });</span></div>
+            <div class="flex px-gutter-lg py-0.5 text-dark-outline"><span class="w-10 shrink-0 select-none tabular-nums">15</span><span class="text-dark-on-surface">  }</span></div>
+            <div class="flex px-gutter-lg py-0.5 text-dark-outline"><span class="w-10 shrink-0 select-none tabular-nums">16</span><span class="text-dark-on-surface">}</span></div>
+          </div>
+        </div>
+
+        <div id="astPanel" class="hidden rounded-xl border border-dark-outline-variant/40 bg-dark-surface-container-low/85 backdrop-blur-md p-gutter-lg space-y-gutter-md">
+          <h3 class="font-title text-title-sm text-dark-on-surface">AST Call Graph — verifySessionToken()</h3>
+          <div class="grid grid-cols-3 gap-gutter-md">
+            <div class="p-gutter-md rounded-lg bg-dark-surface-container border border-impact-broken/50">
+              <div class="font-mono text-mono-xs text-dark-error mb-1">Caller · Signature Mismatch</div>
+              <div class="font-mono text-mono-sm text-dark-on-surface font-semibold">UserController.ts:19</div>
+              <p class="font-body text-body-sm text-dark-on-surface-variant mt-1">Missing 2nd argument `strictAudience`.</p>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-dark-surface-container border border-impact-direct/50">
+              <div class="font-mono text-mono-xs text-impact-direct mb-1">Caller · Compatible</div>
+              <div class="font-mono text-mono-sm text-dark-on-surface font-semibold">useAuth.ts:14</div>
+              <p class="font-body text-body-sm text-dark-on-surface-variant mt-1">Calls `AuthService.authenticate()`.</p>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-dark-surface-container border border-dark-secondary/40">
+              <div class="font-mono text-mono-xs text-dark-secondary mb-1">Callee · Internal</div>
+              <div class="font-mono text-mono-sm text-dark-on-surface font-semibold">Validation.ts:1</div>
+              <p class="font-body text-body-sm text-dark-on-surface-variant mt-1">Invokes `sanitizeToken(token)`.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- RIGHT: CALL SITES & TEST COVERAGE -->
+      <aside class="bg-dark-surface-container-low/70 backdrop-blur-md border-l border-dark-outline-variant/40 p-gutter-md flex flex-col gap-gutter-lg">
+        <section>
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-dark-outline">Affected Call Sites</h2>
+            <span class="font-mono text-mono-xs text-impact-direct tabular-nums">4 files</span>
+          </div>
+          <div class="space-y-gutter-sm">
+            <div class="p-gutter-sm rounded-lg bg-dark-surface-container/80 border border-impact-broken/50">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-xs text-dark-on-surface font-semibold">UserController.ts</span>
+                <span class="font-mono text-mono-xs text-dark-error">L19</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface-variant mt-0.5">Missing `strictAudience` parameter.</p>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-dark-surface-container/80 border border-impact-direct/40">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-xs text-dark-on-surface font-semibold">useAuth.ts</span>
+                <span class="font-mono text-mono-xs text-impact-direct">L14</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface-variant mt-0.5">Consumes `refreshAuthToken()`.</p>
+            </div>
+            <div class="p-gutter-sm rounded-lg bg-dark-surface-container/80 border border-impact-direct/40">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-xs text-dark-on-surface font-semibold">ApiClient.ts</span>
+                <span class="font-mono text-mono-xs text-impact-direct">L8</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface-variant mt-0.5">Receives `/auth/verify` payload.</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-dark-outline mb-gutter-sm">Mapped Test Suites</h2>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between px-gutter-sm py-2 rounded-lg bg-dark-surface-container/80 border border-dark-outline-variant/30">
+              <span class="font-mono text-mono-xs text-dark-on-surface">AuthService.test.ts</span>
+              <span class="font-label text-label-sm text-impact-direct">Needs Update</span>
+            </div>
+            <div class="flex items-center justify-between px-gutter-sm py-2 rounded-lg bg-dark-surface-container/80 border border-dark-outline-variant/30">
+              <span class="font-mono text-mono-xs text-dark-on-surface">useAuth.test.ts</span>
+              <span class="font-label text-label-sm text-status-success">Passing</span>
+            </div>
+            <div class="flex items-center justify-between px-gutter-sm py-2 rounded-lg bg-dark-surface-container/80 border border-dark-outline-variant/30">
+              <span class="font-mono text-mono-xs text-dark-on-surface">UserController.test.ts</span>
+              <span class="font-label text-label-sm text-dark-error">Failing</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const tabDiffBtn = document.getElementById('tabDiffBtn');
+    const tabAstBtn = document.getElementById('tabAstBtn');
+    const diffPanel = document.getElementById('diffPanel');
+    const astPanel = document.getElementById('astPanel');
+
+    tabDiffBtn.addEventListener('click', () => {
+      diffPanel.classList.remove('hidden');
+      astPanel.classList.add('hidden');
+      tabDiffBtn.className = 'px-gutter-md py-1 rounded-full bg-dark-secondary text-dark-on-secondary font-label text-label-sm font-semibold whitespace-nowrap';
+      tabAstBtn.className = 'px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm whitespace-nowrap';
+    });
+
+    tabAstBtn.addEventListener('click', () => {
+      astPanel.classList.remove('hidden');
+      diffPanel.classList.add('hidden');
+      tabAstBtn.className = 'px-gutter-md py-1 rounded-full bg-dark-secondary text-dark-on-secondary font-label text-label-sm font-semibold whitespace-nowrap';
+      tabDiffBtn.className = 'px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm whitespace-nowrap';
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Material Symbols — the icon font the PATCHPILOT design uses. */
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+
+  html {
+    @apply bg-dark-surface text-dark-on-surface;
+    font-family: 'Instrument Sans', sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(149, 141, 161, 0.25);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(149, 141, 161, 0.4);
+  }
+}
+
+@layer components {
+  .atmospheric-bg {
+    background-color: #0A0E16;
+    background-image:
+      radial-gradient(circle at 85% 15%, rgba(76, 215, 246, 0.08), transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(139, 92, 246, 0.07), transparent 45%);
+  }
+
+  .graph-grid-bg {
+    background-color: #0A0E16;
+    background-image:
+      radial-gradient(circle at 80% 10%, rgba(76, 215, 246, 0.06), transparent 45%),
+      radial-gradient(circle at 20% 85%, rgba(139, 92, 246, 0.06), transparent 45%),
+      radial-gradient(circle at 1px 1px, rgba(149, 141, 161, 0.12) 1px, transparent 0);
+    background-size: 100% 100%, 100% 100%, 24px 24px;
+  }
+
+  .glow-changed {
+    box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.85), 0 0 22px rgba(139, 92, 246, 0.35);
+  }
+  .glow-direct {
+    box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.8), 0 0 18px rgba(249, 115, 22, 0.25);
+  }
+  .glow-indirect {
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.65), 0 0 14px rgba(245, 158, 11, 0.15);
+  }
+  .glow-selected {
+    box-shadow: 0 0 0 1px rgba(76, 215, 246, 0.85), 0 0 20px rgba(76, 215, 246, 0.25);
+  }
+  .glow-broken {
+    box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.85), 0 0 18px rgba(239, 68, 68, 0.28);
+  }
+}

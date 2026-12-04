@@ -1,0 +1,710 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATCHPILOT — Dependency Graph Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'impact-changed': '#8B5CF6',
+        'impact-direct': '#F97316',
+        'impact-indirect': '#F59E0B',
+        'impact-broken': '#EF4444',
+        'status-success': '#10B981',
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3AED',
+        'light-on-primary-container': '#EDE0FF',
+        'light-secondary': '#00687A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#57DFFE',
+        'light-on-secondary-container': '#006172',
+        'light-tertiary': '#3838C6',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5254DF',
+        'light-on-tertiary-container': '#E5E3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C24',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D7DAE5',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#EBEDFA',
+        'light-surface-container-high': '#E5E8F4',
+        'light-surface-container-highest': '#DFE2EE',
+        'light-on-surface': '#181C24',
+        'light-surface-variant': '#E9DEF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'light-inverse-surface': '#2C3039',
+        'light-inverse-on-surface': '#EEF0FC',
+        'light-inverse-primary': '#D2BBFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#4CD7F6',
+        'dark-on-secondary': '#003640',
+        'dark-secondary-container': '#03B5D3',
+        'dark-on-secondary-container': '#00424E',
+        'dark-tertiary': '#C0C1FF',
+        'dark-on-tertiary': '#1000A9',
+        'dark-tertiary-container': '#5254DF',
+        'dark-on-tertiary-container': '#E5E3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F131C',
+        'dark-on-background': '#DFE2EE',
+        'dark-surface': '#0F131C',
+        'dark-surface-dim': '#0F131C',
+        'dark-surface-bright': '#353942',
+        'dark-surface-container-lowest': '#0A0E16',
+        'dark-surface-container-low': '#181C24',
+        'dark-surface-container': '#1C2028',
+        'dark-surface-container-high': '#262A33',
+        'dark-surface-container-highest': '#31353E',
+        'dark-on-surface': '#DFE2EE',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D8',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#DFE2EE',
+        'dark-inverse-on-surface': '#2C3039',
+        'dark-inverse-primary': '#732EE4',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '10px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '140ms',
+        'edge-flow': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'edge-flow': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'edge-flow': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Atmospheric midnight-navy dot-grid matrix */
+    .graph-grid-bg {
+      background-color: #0A0E16;
+      background-image:
+        radial-gradient(circle at 80% 10%, rgba(76, 215, 246, 0.08), transparent 45%),
+        radial-gradient(circle at 20% 85%, rgba(139, 92, 246, 0.08), transparent 45%),
+        radial-gradient(circle at 1px 1px, rgba(149, 141, 161, 0.14) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    @keyframes edgeDashFlow {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    .edge-animated {
+      stroke-dasharray: 6 6;
+      animation: edgeDashFlow 1.2s linear infinite;
+    }
+
+    .glow-changed { box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.85), 0 0 22px rgba(139, 92, 246, 0.35); }
+    .glow-direct { box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.8), 0 0 18px rgba(249, 115, 22, 0.25); }
+    .glow-indirect { box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.65), 0 0 14px rgba(245, 158, 11, 0.15); }
+    .glow-broken { box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.85), 0 0 18px rgba(239, 68, 68, 0.28); }
+    .glow-selected { box-shadow: 0 0 0 1px rgba(76, 215, 246, 0.85), 0 0 20px rgba(76, 215, 246, 0.25); }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(149, 141, 161, 0.25); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col bg-dark-surface-container-lowest text-dark-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- SHARED FLOATING-STYLE TOP NAVIGATION BAR -->
+    <header class="h-[60px] shrink-0 px-gutter-xl bg-dark-surface-container-low/90 backdrop-blur-md border-b border-dark-outline-variant/40 flex items-center justify-between gap-gutter-lg z-30">
+      <a href="../repo-overview/RepositoryOverview.html" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-8 h-8 rounded-full bg-dark-surface-container border border-dark-outline-variant/50 flex items-center justify-center">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="6" cy="6" r="2.5" stroke="#D2BBFF" stroke-width="2"></circle>
+            <circle cx="18" cy="6" r="2.5" stroke="#4CD7F6" stroke-width="2"></circle>
+            <circle cx="12" cy="18" r="2.5" stroke="#8B5CF6" stroke-width="2"></circle>
+            <path d="M8.2 7.2L15.8 7.2M7.2 8.2L10.8 15.8M16.8 8.2L13.2 15.8" stroke="#958DA1" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <span class="font-headline text-title-md tracking-tight text-dark-on-surface font-semibold whitespace-nowrap">PATCHPILOT</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+        <a href="../repo-overview/RepositoryOverview.html" class="py-2 font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap">Overview</a>
+        <a href="DependencyGraphWorkspace.html" class="relative py-2 font-label text-label-md text-dark-on-surface whitespace-nowrap">
+          <span>Dependency Graph</span>
+          <span class="absolute left-0 right-0 bottom-0 h-0.5 rounded-full bg-dark-secondary"></span>
+        </a>
+        <a href="../file-inspector/FileInspectionView.html" class="py-2 font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap">File Inspector</a>
+        <a href="../pr-impact/PullRequestImpact.html" class="py-2 font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap">PR Impact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <div class="flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-dark-surface-container/80 border border-dark-outline-variant/40">
+          <span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+          <span class="font-mono text-mono-xs text-dark-on-surface whitespace-nowrap">patchpilot-demo · main</span>
+        </div>
+        <div class="relative flex items-center w-44">
+          <span aria-hidden="true" class="material-symbols-outlined text-[15px] text-dark-outline absolute left-3 pointer-events-none">search</span>
+          <input id="globalSearchInput" type="search" placeholder="Search..." class="w-full pl-8 pr-3 py-1 rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant/50 text-dark-on-surface font-body text-body-sm placeholder:text-dark-outline focus:border-dark-secondary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+        </div>
+        <a href="../pr-impact/PullRequestImpact.html" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-dark-secondary text-dark-on-secondary hover:opacity-90 font-label text-label-sm font-semibold whitespace-nowrap">
+          <span>PR #142</span>
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- MAIN 3-PANE WORKSPACE -->
+    <div class="flex-1 flex min-h-[860px] overflow-hidden">
+
+      <!-- LEFT SIDEBAR: REPOSITORY EXPLORER -->
+      <aside id="leftSidebar" class="w-[228px] shrink-0 bg-dark-surface-container-low/80 backdrop-blur-md border-r border-dark-outline-variant/40 flex flex-col min-h-full">
+        <div class="px-gutter-md pt-gutter-md pb-gutter-sm border-b border-dark-outline-variant/30">
+          <div class="flex items-center justify-between gap-2 mb-gutter-sm">
+            <h2 class="font-title text-title-sm text-dark-on-surface whitespace-nowrap">Repository Explorer</h2>
+            <span class="font-mono text-mono-xs text-dark-outline tabular-nums whitespace-nowrap">15 · 6</span>
+          </div>
+
+          <div class="relative flex items-center mb-gutter-sm">
+            <span aria-hidden="true" class="material-symbols-outlined text-[14px] text-dark-outline absolute left-2.5 pointer-events-none">filter_list</span>
+            <input id="treeSearchInput" type="search" placeholder="Filter files..." class="w-full pl-8 pr-2 py-1 rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant/40 text-dark-on-surface font-body text-body-sm placeholder:text-dark-outline focus:border-dark-secondary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+          </div>
+
+          <div id="categoryFilters" class="flex flex-wrap gap-1">
+            <button type="button" data-filter="all" class="filter-pill px-2 py-0.5 rounded-full font-label text-label-sm bg-dark-secondary text-dark-on-secondary font-medium">All</button>
+            <button type="button" data-filter="Component" class="filter-pill px-2 py-0.5 rounded-full font-label text-label-sm bg-dark-surface-container text-dark-on-surface-variant hover:bg-dark-surface-container-high">Components</button>
+            <button type="button" data-filter="Service" class="filter-pill px-2 py-0.5 rounded-full font-label text-label-sm bg-dark-surface-container text-dark-on-surface-variant hover:bg-dark-surface-container-high">Services</button>
+            <button type="button" data-filter="Utility" class="filter-pill px-2 py-0.5 rounded-full font-label text-label-sm bg-dark-surface-container text-dark-on-surface-variant hover:bg-dark-surface-container-high">Utilities</button>
+            <button type="button" data-filter="Hook" class="filter-pill px-2 py-0.5 rounded-full font-label text-label-sm bg-dark-surface-container text-dark-on-surface-variant hover:bg-dark-surface-container-high">Hooks</button>
+            <button type="button" data-filter="API" class="filter-pill px-2 py-0.5 rounded-full font-label text-label-sm bg-dark-surface-container text-dark-on-surface-variant hover:bg-dark-surface-container-high">API</button>
+            <button type="button" data-filter="Test" class="filter-pill px-2 py-0.5 rounded-full font-label text-label-sm bg-dark-surface-container text-dark-on-surface-variant hover:bg-dark-surface-container-high">Tests</button>
+          </div>
+        </div>
+
+        <nav aria-label="Repository file tree" class="flex-1 overflow-y-auto px-gutter-sm py-gutter-sm space-y-0.5 font-mono text-mono-sm" id="fileTreeContainer"></nav>
+
+        <div class="px-gutter-md py-gutter-sm border-t border-dark-outline-variant/30 bg-dark-surface-container/50 flex items-center justify-between text-dark-outline font-mono text-mono-xs tabular-nums">
+          <span>15 files · 6 modules</span>
+          <span class="text-dark-secondary">TS 5.4</span>
+        </div>
+      </aside>
+
+      <!-- CENTER: MAIN DEPENDENCY GRAPH -->
+      <main id="graphMainArea" class="flex-1 relative graph-grid-bg overflow-hidden flex flex-col min-w-0">
+
+        <!-- TOP FLOATING GLASS BAR: Mode Selector + Impact Summary -->
+        <div class="absolute top-gutter-md left-gutter-md right-gutter-md flex flex-wrap items-start justify-between gap-gutter-sm z-20 pointer-events-none">
+
+          <div class="pointer-events-auto flex items-center gap-1 p-1 rounded-full bg-dark-surface-container-high/80 backdrop-blur-md border border-dark-outline-variant/50 shrink-0">
+            <button id="modeStandardBtn" type="button" class="flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
+              <span>Dependency Graph</span>
+            </button>
+            <button id="modeImpactBtn" type="button" class="flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full font-label text-label-md bg-dark-secondary text-dark-on-secondary font-semibold transition-colors whitespace-nowrap">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
+              <span>Change Impact</span>
+            </button>
+          </div>
+
+          <article id="impactSummaryPanel" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="pointer-events-auto px-gutter-lg py-gutter-sm rounded-xl bg-dark-surface-container-high/80 backdrop-blur-md border border-impact-changed/40 flex items-center gap-gutter-md min-w-0">
+            <div class="flex items-center gap-gutter-sm pr-gutter-md border-r border-dark-outline-variant/40 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-impact-changed ring-4 ring-impact-changed/25 shrink-0"></span>
+              <div class="min-w-0">
+                <div class="font-label text-label-sm text-dark-outline whitespace-nowrap">Simulated Change</div>
+                <div class="font-mono text-mono-sm text-dark-on-surface font-medium truncate" id="impactTargetLabel">AuthService.ts</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md tabular-nums shrink-0">
+              <div>
+                <div class="font-label text-label-sm text-dark-outline">Changed</div>
+                <div class="font-mono text-mono-md text-dark-primary font-semibold">1</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-dark-outline">Direct</div>
+                <div class="font-mono text-mono-md text-impact-direct font-semibold">4</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-dark-outline">Indirect</div>
+                <div class="font-mono text-mono-md text-impact-indirect font-semibold">7</div>
+              </div>
+              <div>
+                <div class="font-label text-label-sm text-dark-outline">Tests</div>
+                <div class="font-mono text-mono-md text-dark-secondary font-semibold">5</div>
+              </div>
+              <div class="pl-gutter-sm border-l border-dark-outline-variant/40">
+                <div class="font-label text-label-sm text-dark-outline">Risk</div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-dark-surface-container-lowest text-impact-indirect border border-impact-indirect/50 font-label text-label-sm">Medium</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- INTERACTIVE GRAPH VIEWPORT -->
+        <div id="graphViewport" class="flex-1 relative overflow-hidden cursor-grab active:cursor-grabbing select-none">
+          <div id="graphTransformLayer" class="absolute inset-0 origin-top-left transition-transform duration-150 ease-out" style="transform: translate(0px, 0px) scale(1);">
+
+            <!-- Module Cluster Group Boxes -->
+            <div id="clusterLayer" class="absolute inset-0 pointer-events-none">
+              <div class="absolute left-12 top-24 w-[224px] h-[256px] rounded-xl border border-dashed border-dark-secondary/25 bg-dark-secondary/[0.02]">
+                <span class="absolute -top-2.5 left-3 px-2 bg-dark-surface-container-lowest font-mono text-mono-xs text-dark-secondary">src/components</span>
+              </div>
+              <div class="absolute left-[304px] top-24 w-[196px] h-[128px] rounded-xl border border-dashed border-dark-tertiary/25 bg-dark-tertiary/[0.02]">
+                <span class="absolute -top-2.5 left-3 px-2 bg-dark-surface-container-lowest font-mono text-mono-xs text-dark-tertiary">src/hooks</span>
+              </div>
+              <div class="absolute left-[304px] top-64 w-[420px] h-[268px] rounded-xl border border-dashed border-impact-changed/30 bg-impact-changed/[0.03]">
+                <span class="absolute -top-2.5 left-3 px-2 bg-dark-surface-container-lowest font-mono text-mono-xs text-dark-primary/90">src/services &amp; api</span>
+              </div>
+              <div class="absolute left-12 top-[396px] w-[224px] h-[344px] rounded-xl border border-dashed border-dark-outline-variant/40 bg-dark-surface-container/15">
+                <span class="absolute -top-2.5 left-3 px-2 bg-dark-surface-container-lowest font-mono text-mono-xs text-dark-outline">src/data &amp; utils</span>
+              </div>
+              <div class="absolute left-[304px] top-[560px] w-[596px] h-[180px] rounded-xl border border-dashed border-dark-outline-variant/35 bg-dark-surface-container/10">
+                <span class="absolute -top-2.5 left-3 px-2 bg-dark-surface-container-lowest font-mono text-mono-xs text-dark-outline">tests/unit &amp; integration</span>
+              </div>
+            </div>
+
+            <svg id="edgesSvg" class="absolute inset-0 w-[1200px] h-[900px] pointer-events-none overflow-visible">
+              <defs>
+                <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7B7487"></path></marker>
+                <marker id="arrow-changed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#8B5CF6"></path></marker>
+                <marker id="arrow-direct" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#F97316"></path></marker>
+                <marker id="arrow-indirect" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#F59E0B"></path></marker>
+                <marker id="arrow-broken" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#EF4444"></path></marker>
+                <marker id="arrow-selected" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4CD7F6"></path></marker>
+              </defs>
+              <g id="edgePathsGroup"></g>
+              <g id="edgeLabelsGroup"></g>
+            </svg>
+
+            <div id="nodesLayer" class="absolute inset-0 w-[1200px] h-[900px]"></div>
+          </div>
+        </div>
+
+        <!-- BOTTOM-LEFT FLOATING LEGEND -->
+        <div id="impactLegend" class="absolute bottom-gutter-md left-gutter-md z-20 px-gutter-md py-gutter-sm rounded-xl bg-dark-surface-container-high/80 backdrop-blur-md border border-dark-outline-variant/50 flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-impact-changed"></span><span class="font-label text-label-sm text-dark-on-surface">Changed</span></div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-impact-direct"></span><span class="font-label text-label-sm text-dark-on-surface">Direct</span></div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-impact-indirect"></span><span class="font-label text-label-sm text-dark-on-surface">Indirect</span></div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-impact-broken"></span><span class="font-label text-label-sm text-dark-on-surface">Broken Risk</span></div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-dark-outline/50"></span><span class="font-label text-label-sm text-dark-on-surface-variant">Safe</span></div>
+        </div>
+
+        <!-- BOTTOM-CENTER FLOATING GRAPH CONTROLS TOOLBAR -->
+        <div class="absolute bottom-gutter-md left-1/2 -translate-x-1/2 z-20 px-gutter-sm py-1 rounded-full bg-dark-surface-container-high/85 backdrop-blur-md border border-dark-outline-variant/50 flex items-center gap-1">
+          <button id="zoomOutBtn" type="button" aria-label="Zoom out" class="w-7 h-7 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface-container-highest hover:text-dark-on-surface"><span class="material-symbols-outlined text-[17px]" aria-hidden="true">remove</span></button>
+          <span id="zoomLevelText" class="font-mono text-mono-xs text-dark-on-surface w-10 text-center tabular-nums">100%</span>
+          <button id="zoomInBtn" type="button" aria-label="Zoom in" class="w-7 h-7 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface-container-highest hover:text-dark-on-surface"><span class="material-symbols-outlined text-[17px]" aria-hidden="true">add</span></button>
+          <div class="w-px h-4 bg-dark-outline-variant/40 mx-1"></div>
+          <button id="fitScreenBtn" type="button" aria-label="Fit to screen" class="w-7 h-7 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface-container-highest hover:text-dark-on-surface"><span class="material-symbols-outlined text-[17px]" aria-hidden="true">fit_screen</span></button>
+          <button id="resetLayoutBtn" type="button" aria-label="Reset layout" class="w-7 h-7 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface-container-highest hover:text-dark-on-surface"><span class="material-symbols-outlined text-[17px]" aria-hidden="true">restart_alt</span></button>
+          <button id="autoLayoutBtn" type="button" class="flex items-center gap-1 px-2 h-7 rounded-full text-dark-on-surface-variant hover:bg-dark-surface-container-highest hover:text-dark-on-surface font-label text-label-sm"><span class="material-symbols-outlined text-[15px] text-dark-secondary" aria-hidden="true">auto_fix_high</span><span>Auto</span></button>
+          <div class="w-px h-4 bg-dark-outline-variant/40 mx-1"></div>
+          <select id="layoutSelector" aria-label="Graph layout" class="h-7 pl-2 pr-6 rounded-full bg-dark-surface-container border border-dark-outline-variant/40 text-dark-on-surface font-label text-label-sm focus:border-dark-secondary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+            <option value="clustered">Clustered</option>
+            <option value="hierarchical">Hierarchical</option>
+            <option value="radial">Radial</option>
+          </select>
+          <select id="edgeTypeFilter" aria-label="Filter by dependency type" class="h-7 pl-2 pr-6 rounded-full bg-dark-surface-container border border-dark-outline-variant/40 text-dark-on-surface font-label text-label-sm focus:border-dark-secondary focus-visible:ring-2 focus-visible:ring-dark-primary focus:outline-none">
+            <option value="all">All Edges</option>
+            <option value="runtime">Runtime</option>
+            <option value="test">Tests</option>
+          </select>
+          <div class="w-px h-4 bg-dark-outline-variant/40 mx-1"></div>
+          <button id="toggleLabelsBtn" type="button" aria-label="Toggle dependency labels" class="w-7 h-7 rounded-full flex items-center justify-center bg-dark-primary-container/30 text-dark-primary border border-dark-primary/40"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">label</span></button>
+          <button id="toggleMinimapBtn" type="button" aria-label="Toggle minimap" class="w-7 h-7 rounded-full flex items-center justify-center bg-dark-primary-container/30 text-dark-primary border border-dark-primary/40"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">map</span></button>
+          <button id="toggleFullscreenBtn" type="button" aria-label="Fullscreen graph" class="w-7 h-7 rounded-full flex items-center justify-center text-dark-on-surface-variant hover:bg-dark-surface-container-highest hover:text-dark-on-surface"><span class="material-symbols-outlined text-[17px]" aria-hidden="true">fullscreen</span></button>
+        </div>
+
+        <!-- BOTTOM-RIGHT MINIMAP -->
+        <div id="minimapContainer" class="absolute bottom-gutter-md right-gutter-md z-20 w-[148px] h-[96px] rounded-xl bg-dark-surface-container-high/80 backdrop-blur-md border border-dark-outline-variant/50 overflow-hidden p-1.5">
+          <div class="flex items-center justify-between mb-1 px-0.5">
+            <span class="font-mono text-mono-xs text-dark-outline">MINIMAP</span>
+            <span class="font-mono text-mono-xs text-dark-secondary tabular-nums">1:8</span>
+          </div>
+          <svg id="minimapSvg" viewBox="0 0 1200 820" class="w-full h-[68px] bg-dark-surface-container-lowest rounded-sm"></svg>
+        </div>
+      </main>
+
+      <!-- RIGHT SIDEBAR: FILE INSPECTOR -->
+      <aside id="rightSidebar" class="w-[284px] shrink-0 bg-dark-surface-container-low/80 backdrop-blur-md border-l border-dark-outline-variant/40 flex flex-col min-h-full">
+        <div class="p-gutter-md border-b border-dark-outline-variant/30">
+          <div class="flex items-start justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span id="inspectorIcon" class="material-symbols-outlined text-[20px] text-dark-primary shrink-0" aria-hidden="true">shield_lock</span>
+              <h2 id="inspectorFileName" class="font-mono text-mono-md text-dark-on-surface font-semibold truncate">AuthService.ts</h2>
+            </div>
+            <span id="inspectorTypeBadge" class="px-2 py-0.5 rounded-full bg-dark-primary-container/25 text-dark-primary border border-dark-primary/30 font-label text-label-sm shrink-0">Service</span>
+          </div>
+          <p id="inspectorFilePath" class="font-mono text-mono-xs text-dark-outline truncate mb-gutter-sm">src/services/AuthService.ts</p>
+
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-body-sm text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px] text-dark-outline" aria-hidden="true">folder</span>
+              <span id="inspectorModule" class="font-mono text-mono-xs">src/services</span>
+            </div>
+            <span id="inspectorImpactPill" class="px-2 py-0.5 rounded-full bg-dark-surface-container-lowest text-dark-primary border border-impact-changed/50 font-label text-label-sm">Changed File</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm p-gutter-md border-b border-dark-outline-variant/30">
+          <div class="p-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant/30">
+            <div class="font-label text-label-sm text-dark-outline mb-0.5">Incoming</div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="inspectorIncomingCount" class="font-mono text-headline-md text-dark-on-surface tabular-nums">4</span>
+              <span class="font-body text-body-sm text-dark-outline">dependents</span>
+            </div>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant/30">
+            <div class="font-label text-label-sm text-dark-outline mb-0.5">Outgoing</div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="inspectorOutgoingCount" class="font-mono text-headline-md text-dark-on-surface tabular-nums">3</span>
+              <span class="font-body text-body-sm text-dark-outline">imports</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-gutter-md space-y-gutter-lg">
+          <section>
+            <h3 class="font-label text-label-sm uppercase tracking-wider text-dark-outline mb-gutter-sm">Imported Modules</h3>
+            <div id="inspectorImportsList" class="space-y-1"></div>
+          </section>
+          <section>
+            <h3 class="font-label text-label-sm uppercase tracking-wider text-dark-outline mb-gutter-sm">Exported Symbols</h3>
+            <div id="inspectorExportsList" class="space-y-1"></div>
+          </section>
+          <section>
+            <h3 class="font-label text-label-sm uppercase tracking-wider text-dark-outline mb-gutter-sm">Connected Files</h3>
+            <div id="inspectorConnectedList" class="space-y-1"></div>
+          </section>
+          <section>
+            <h3 class="font-label text-label-sm uppercase tracking-wider text-dark-outline mb-gutter-sm">Related Test Files</h3>
+            <div id="inspectorTestsList" class="space-y-1"></div>
+          </section>
+        </div>
+
+        <div class="p-gutter-md border-t border-dark-outline-variant/30 bg-dark-surface-container-low">
+          <a href="../file-inspector/FileInspectionView.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-secondary text-dark-on-secondary hover:opacity-90 font-label text-label-lg font-semibold transition-opacity">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">code</span>
+            <span data-design-text-token="label-lg">Inspect File</span>
+          </a>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    const NODES = [
+      { id: 'App.tsx', path: 'src/components/App.tsx', folder: 'src/components', type: 'Component', icon: 'widgets', x: 68, y: 124, impact: 'indirect', exports: ['default function App()', 'AppRouter'] },
+      { id: 'LoginForm.tsx', path: 'src/components/LoginForm.tsx', folder: 'src/components', type: 'Component', icon: 'login', x: 68, y: 244, impact: 'indirect', exports: ['LoginForm', 'LoginFormProps'] },
+      { id: 'useAuth.ts', path: 'src/hooks/useAuth.ts', folder: 'src/hooks', type: 'Hook', icon: 'webhook', x: 324, y: 124, impact: 'direct', exports: ['useAuth()', 'AuthState'] },
+      { id: 'AuthService.ts', path: 'src/services/AuthService.ts', folder: 'src/services', type: 'Service', icon: 'shield_lock', x: 324, y: 286, impact: 'changed', exports: ['class AuthService', 'verifySessionToken()', 'refreshAuthToken()', 'revokeSession()'] },
+      { id: 'UserController.ts', path: 'src/controllers/UserController.ts', folder: 'src/controllers', type: 'API', icon: 'api', x: 532, y: 286, impact: 'broken', warning: 'Signature mismatch on verifySessionToken()', exports: ['UserController', 'getProfileHandler()', 'updateRoleHandler()'] },
+      { id: 'ApiClient.ts', path: 'src/api/ApiClient.ts', folder: 'src/api', type: 'API', icon: 'http', x: 324, y: 416, impact: 'direct', exports: ['class ApiClient', 'setAuthHeader()', 'request()'] },
+      { id: 'UserRepository.ts', path: 'src/repositories/UserRepository.ts', folder: 'src/repositories', type: 'Service', icon: 'storage', x: 532, y: 416, impact: 'indirect', exports: ['UserRepository', 'findById()', 'updateLastLogin()'] },
+      { id: 'Validation.ts', path: 'src/utils/Validation.ts', folder: 'src/utils', type: 'Utility', icon: 'verified', x: 68, y: 432, impact: 'indirect', exports: ['validateEmail()', 'validatePassword()', 'sanitizeToken()', 'validateRole()'] },
+      { id: 'Database.ts', path: 'src/data/Database.ts', folder: 'src/data', type: 'Utility', icon: 'database', x: 68, y: 586, impact: 'unaffected', exports: ['Database', 'query()', 'transaction()'] },
+      { id: 'AuthService.test.ts', path: 'tests/AuthService.test.ts', folder: 'tests', type: 'Test', icon: 'science', x: 324, y: 592, impact: 'direct', exports: ['describe("AuthService")'] },
+      { id: 'useAuth.test.ts', path: 'tests/useAuth.test.ts', folder: 'tests', type: 'Test', icon: 'science', x: 516, y: 592, impact: 'indirect', exports: ['describe("useAuth hook")'] },
+      { id: 'UserController.test.ts', path: 'tests/UserController.test.ts', folder: 'tests', type: 'Test', icon: 'science', x: 708, y: 592, impact: 'indirect', exports: ['describe("UserController")'] },
+      { id: 'LoginForm.test.tsx', path: 'tests/LoginForm.test.tsx', folder: 'tests', type: 'Test', icon: 'science', x: 324, y: 668, impact: 'indirect', exports: ['describe("LoginForm")'] },
+      { id: 'Validation.test.ts', path: 'tests/Validation.test.ts', folder: 'tests', type: 'Test', icon: 'science', x: 516, y: 668, impact: 'unaffected', exports: ['describe("Validation")'] },
+      { id: 'UserRepository.test.ts', path: 'tests/UserRepository.test.ts', folder: 'tests', type: 'Test', icon: 'science', x: 708, y: 668, impact: 'unaffected', exports: ['describe("UserRepository")'] }
+    ];
+
+    const EDGES = [
+      { from: 'App.tsx', to: 'LoginForm.tsx', label: 'renders', kind: 'runtime' },
+      { from: 'App.tsx', to: 'useAuth.ts', label: 'uses', kind: 'runtime' },
+      { from: 'LoginForm.tsx', to: 'useAuth.ts', label: 'calls', kind: 'runtime' },
+      { from: 'LoginForm.tsx', to: 'Validation.ts', label: 'imports', kind: 'runtime' },
+      { from: 'useAuth.ts', to: 'AuthService.ts', label: 'calls', kind: 'runtime', impact: 'direct' },
+      { from: 'useAuth.ts', to: 'ApiClient.ts', label: 'configures', kind: 'runtime' },
+      { from: 'UserController.ts', to: 'AuthService.ts', label: 'verifies', kind: 'runtime', impact: 'broken' },
+      { from: 'UserController.ts', to: 'UserRepository.ts', label: 'queries', kind: 'runtime' },
+      { from: 'UserController.ts', to: 'Validation.ts', label: 'validates', kind: 'runtime' },
+      { from: 'AuthService.ts', to: 'ApiClient.ts', label: 'requests', kind: 'runtime', impact: 'direct' },
+      { from: 'AuthService.ts', to: 'UserRepository.ts', label: 'reads', kind: 'runtime', impact: 'indirect' },
+      { from: 'AuthService.ts', to: 'Validation.ts', label: 'sanitizes', kind: 'runtime', impact: 'indirect' },
+      { from: 'ApiClient.ts', to: 'Validation.ts', label: 'headers', kind: 'runtime' },
+      { from: 'UserRepository.ts', to: 'Database.ts', label: 'queries', kind: 'runtime' },
+      { from: 'AuthService.test.ts', to: 'AuthService.ts', label: 'tests', kind: 'test', impact: 'direct' },
+      { from: 'useAuth.test.ts', to: 'useAuth.ts', label: 'tests', kind: 'test', impact: 'indirect' },
+      { from: 'UserController.test.ts', to: 'UserController.ts', label: 'tests', kind: 'test', impact: 'indirect' },
+      { from: 'LoginForm.test.tsx', to: 'LoginForm.tsx', label: 'tests', kind: 'test', impact: 'indirect' },
+      { from: 'Validation.test.ts', to: 'Validation.ts', label: 'tests', kind: 'test' },
+      { from: 'UserRepository.test.ts', to: 'UserRepository.ts', label: 'tests', kind: 'test' }
+    ];
+
+    const NODE_WIDTH = 168;
+    const NODE_HEIGHT = 54;
+    const state = { selectedId: 'AuthService.ts', impactMode: true, showLabels: true, showMinimap: true, categoryFilter: 'all', edgeFilter: 'all', searchQuery: '', zoom: 1, panX: 36, panY: 16, collapsedFolders: new Set() };
+    const initialPositions = Object.fromEntries(NODES.map(n => [n.id, { x: n.x, y: n.y }]));
+
+    function getNode(id) { return NODES.find(n => n.id === id); }
+    function getImpactColors(impact) {
+      switch (impact) {
+        case 'changed': return { border: 'border-impact-changed', glow: 'glow-changed', badgeBg: 'bg-dark-surface-container-lowest text-dark-primary border-impact-changed/60', badgeText: 'CHANGED', dot: 'bg-impact-changed' };
+        case 'direct': return { border: 'border-impact-direct', glow: 'glow-direct', badgeBg: 'bg-dark-surface-container-lowest text-impact-direct border-impact-direct/60', badgeText: 'DIRECT', dot: 'bg-impact-direct' };
+        case 'indirect': return { border: 'border-impact-indirect/80', glow: 'glow-indirect', badgeBg: 'bg-dark-surface-container-lowest text-impact-indirect border-impact-indirect/60', badgeText: 'INDIRECT', dot: 'bg-impact-indirect' };
+        case 'broken': return { border: 'border-impact-broken', glow: 'glow-broken', badgeBg: 'bg-dark-surface-container-lowest text-dark-error border-impact-broken/60', badgeText: 'RISK', dot: 'bg-impact-broken' };
+        default: return { border: 'border-dark-outline-variant/30', glow: '', badgeBg: 'bg-dark-surface-container-lowest text-dark-outline border-dark-outline-variant/40', badgeText: 'SAFE', dot: 'bg-dark-outline/40' };
+      }
+    }
+
+    function renderFileTree() {
+      const container = document.getElementById('fileTreeContainer');
+      const folders = [...new Set(NODES.map(n => n.folder))];
+      const q = state.searchQuery.toLowerCase();
+      let html = '';
+      folders.forEach(folder => {
+        const files = NODES.filter(n => n.folder === folder && (state.categoryFilter === 'all' || n.type === state.categoryFilter) && (!q || n.id.toLowerCase().includes(q) || n.path.toLowerCase().includes(q)));
+        if (files.length === 0) return;
+        const isCollapsed = state.collapsedFolders.has(folder);
+        html += `<div class="mb-1"><button type="button" data-folder="${folder}" class="folder-toggle w-full flex items-center gap-1.5 px-1.5 py-1 rounded text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-left"><span class="material-symbols-outlined text-[15px] text-dark-outline">${isCollapsed ? 'chevron_right' : 'expand_more'}</span><span class="material-symbols-outlined text-[15px] text-dark-secondary/80">folder</span><span class="truncate text-mono-xs">${folder}</span></button><div class="${isCollapsed ? 'hidden' : 'pl-4 mt-0.5 space-y-0.5'}">`;
+        files.forEach(file => {
+          const isSelected = file.id === state.selectedId;
+          const impactStyle = state.impactMode ? getImpactColors(file.impact) : null;
+          html += `<button type="button" data-node-id="${file.id}" class="tree-file-btn w-full flex items-center justify-between gap-1.5 px-2 py-1 rounded text-left ${isSelected ? 'bg-dark-primary-container/25 text-dark-on-surface border border-dark-primary/40' : 'text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface border border-transparent'}"><span class="flex items-center gap-1.5 min-w-0"><span class="material-symbols-outlined text-[14px] ${isSelected ? 'text-dark-secondary' : 'text-dark-outline'}">${file.icon}</span><span class="truncate text-mono-xs">${file.id}</span></span>${state.impactMode && file.impact !== 'unaffected' ? `<span class="w-2 h-2 rounded-full shrink-0 ${impactStyle.dot}"></span>` : ''}</button>`;
+        });
+        html += `</div></div>`;
+      });
+      container.innerHTML = html || `<div class="px-2 py-4 text-dark-outline font-body text-body-sm">No matching files.</div>`;
+      container.querySelectorAll('.folder-toggle').forEach(btn => btn.addEventListener('click', () => { const f = btn.dataset.folder; state.collapsedFolders.has(f) ? state.collapsedFolders.delete(f) : state.collapsedFolders.add(f); renderFileTree(); }));
+      container.querySelectorAll('.tree-file-btn').forEach(btn => btn.addEventListener('click', () => selectNode(btn.dataset.nodeId)));
+    }
+
+    function renderEdges() {
+      const pathsGroup = document.getElementById('edgePathsGroup');
+      const labelsGroup = document.getElementById('edgeLabelsGroup');
+      let pathsHtml = '', labelsHtml = '';
+      EDGES.forEach(edge => {
+        if (state.edgeFilter !== 'all' && edge.kind !== state.edgeFilter) return;
+        const fromNode = getNode(edge.from), toNode = getNode(edge.to);
+        if (!fromNode || !toNode) return;
+        const x1 = fromNode.x + NODE_WIDTH / 2, y1 = fromNode.y + NODE_HEIGHT / 2, x2 = toNode.x + NODE_WIDTH / 2, y2 = toNode.y + NODE_HEIGHT / 2;
+        const dx = x2 - x1, dy = y2 - y1;
+        const sx = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? fromNode.x + NODE_WIDTH : fromNode.x) : x1;
+        const sy = Math.abs(dx) > Math.abs(dy) ? y1 : (dy > 0 ? fromNode.y + NODE_HEIGHT : fromNode.y);
+        const ex = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? toNode.x - 4 : toNode.x + NODE_WIDTH + 4) : x2;
+        const ey = Math.abs(dx) > Math.abs(dy) ? y2 : (dy > 0 ? toNode.y - 4 : toNode.y + NODE_HEIGHT + 4);
+        const mx = (sx + ex) / 2, my = (sy + ey) / 2;
+        const c1x = Math.abs(dx) > Math.abs(dy) ? mx : sx, c1y = Math.abs(dx) > Math.abs(dy) ? sy : my;
+        const c2x = Math.abs(dx) > Math.abs(dy) ? mx : ex, c2y = Math.abs(dx) > Math.abs(dy) ? ey : my;
+        const isConnected = edge.from === state.selectedId || edge.to === state.selectedId;
+        let stroke = '#4A4455', strokeWidth = '1.5', opacity = '0.65', marker = 'url(#arrow-default)', animClass = '';
+        if (state.impactMode) {
+          if (edge.impact === 'broken') { stroke = '#EF4444'; strokeWidth = '2.2'; opacity = '1'; marker = 'url(#arrow-broken)'; animClass = 'edge-animated'; }
+          else if (edge.impact === 'direct') { stroke = '#F97316'; strokeWidth = '2.2'; opacity = '0.95'; marker = 'url(#arrow-direct)'; animClass = 'edge-animated'; }
+          else if (edge.impact === 'indirect') { stroke = '#F59E0B'; strokeWidth = '1.8'; opacity = '0.8'; marker = 'url(#arrow-indirect)'; }
+          else if (isConnected) { stroke = '#8B5CF6'; strokeWidth = '2'; opacity = '0.9'; marker = 'url(#arrow-changed)'; animClass = 'edge-animated'; }
+          else { opacity = '0.28'; }
+        } else if (isConnected) { stroke = '#4CD7F6'; strokeWidth = '2.2'; opacity = '1'; marker = 'url(#arrow-selected)'; animClass = 'edge-animated'; }
+        pathsHtml += `<path d="M ${sx} ${sy} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${ex} ${ey}" fill="none" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-opacity="${opacity}" marker-end="${marker}" class="${animClass}" />`;
+        if (state.showLabels && (isConnected || (state.impactMode && edge.impact))) {
+          labelsHtml += `<g transform="translate(${mx}, ${my})"><rect x="-24" y="-9" width="48" height="18" rx="4" fill="#181C24" stroke="${stroke}" stroke-opacity="0.6" stroke-width="1"/><text x="0" y="3.5" text-anchor="middle" fill="#DFE2EE" font-family="Source Code Pro, monospace" font-size="10">${edge.label}</text></g>`;
+        }
+      });
+      pathsGroup.innerHTML = pathsHtml;
+      labelsGroup.innerHTML = labelsHtml;
+    }
+
+    function renderNodes() {
+      const layer = document.getElementById('nodesLayer');
+      let html = '';
+      NODES.forEach(node => {
+        const isSelected = node.id === state.selectedId;
+        const impact = state.impactMode ? getImpactColors(node.impact) : null;
+        let cardClasses = 'bg-dark-surface-container/90 backdrop-blur-md border-dark-outline-variant/50 hover:border-dark-secondary/70', titleColor = 'text-dark-on-surface';
+        if (state.impactMode) {
+          if (node.impact === 'unaffected') { cardClasses = 'bg-dark-surface-container-low/90 border-dark-outline-variant/25 hover:border-dark-outline-variant/60'; titleColor = 'text-dark-on-surface-variant'; }
+          else { cardClasses = `bg-dark-surface-container/95 backdrop-blur-md ${impact.border} ${impact.glow}`; }
+        } else if (isSelected) { cardClasses = 'bg-dark-surface-container-high border-dark-secondary glow-selected'; }
+        const badge = state.impactMode && node.impact !== 'unaffected' ? `<span class="px-1.5 py-0.5 rounded-full border font-mono text-[9px] uppercase tracking-wider leading-none ${impact.badgeBg}">${impact.badgeText}</span>` : `<span class="font-label text-[10px] text-dark-outline">${node.type}</span>`;
+        const inCount = EDGES.filter(e => e.to === node.id).length, outCount = EDGES.filter(e => e.from === node.id).length;
+        html += `<div data-node-id="${node.id}" style="left: ${node.x}px; top: ${node.y}px; width: ${NODE_WIDTH}px; height: ${NODE_HEIGHT}px;" class="graph-node absolute rounded-lg border px-2.5 py-2 flex flex-col justify-between cursor-pointer select-none ${cardClasses} ${isSelected ? 'ring-1 ring-dark-secondary/60 z-10' : 'z-0'}"><div class="flex items-center justify-between gap-1.5"><div class="flex items-center gap-1.5 min-w-0"><span class="material-symbols-outlined text-[15px] ${state.impactMode && node.impact === 'changed' ? 'text-dark-primary' : state.impactMode && node.impact === 'broken' ? 'text-dark-error' : 'text-dark-secondary'} shrink-0">${node.icon}</span><span class="font-mono text-mono-xs ${titleColor} font-medium truncate">${node.id}</span></div>${node.warning && state.impactMode ? `<span class="material-symbols-outlined text-[14px] text-dark-error shrink-0">warning</span>` : ''}</div><div class="flex items-center justify-between gap-1">${badge}<span class="font-mono text-[10px] text-dark-outline tabular-nums">${inCount}↓ ${outCount}↑</span></div></div>`;
+      });
+      layer.innerHTML = html;
+      layer.querySelectorAll('.graph-node').forEach(el => el.addEventListener('mousedown', startNodeDrag));
+    }
+
+    function renderMinimap() {
+      const svg = document.getElementById('minimapSvg');
+      let rects = '';
+      NODES.forEach(n => {
+        let fill = '#4A4455';
+        if (state.impactMode) {
+          if (n.impact === 'changed') fill = '#8B5CF6';
+          else if (n.impact === 'direct') fill = '#F97316';
+          else if (n.impact === 'indirect') fill = '#F59E0B';
+          else if (n.impact === 'broken') fill = '#EF4444';
+        } else if (n.id === state.selectedId) { fill = '#4CD7F6'; }
+        rects += `<rect x="${n.x}" y="${n.y}" width="110" height="36" rx="6" fill="${fill}" fill-opacity="0.85" />`;
+      });
+      svg.innerHTML = rects + `<rect x="20" y="40" width="1140" height="740" fill="none" stroke="#4CD7F6" stroke-width="14" stroke-opacity="0.45" rx="8"/>`;
+    }
+
+    function renderInspector() {
+      const node = getNode(state.selectedId);
+      if (!node) return;
+      document.getElementById('inspectorIcon').textContent = node.icon;
+      document.getElementById('inspectorFileName').textContent = node.id;
+      document.getElementById('inspectorTypeBadge').textContent = node.type;
+      document.getElementById('inspectorFilePath').textContent = node.path;
+      document.getElementById('inspectorModule').textContent = node.folder;
+      const impactPill = document.getElementById('inspectorImpactPill');
+      if (state.impactMode) {
+        const ic = getImpactColors(node.impact);
+        impactPill.className = `px-2 py-0.5 rounded-full border font-label text-label-sm ${ic.badgeBg}`;
+        impactPill.textContent = node.impact === 'changed' ? 'Changed File' : node.impact === 'direct' ? 'Directly Affected' : node.impact === 'indirect' ? 'Indirectly Affected' : node.impact === 'broken' ? 'Broken Risk' : 'Unaffected';
+        impactPill.classList.remove('hidden');
+      } else { impactPill.classList.add('hidden'); }
+      const incoming = EDGES.filter(e => e.to === node.id && e.kind !== 'test');
+      const outgoing = EDGES.filter(e => e.from === node.id);
+      const tests = EDGES.filter(e => e.to === node.id && e.kind === 'test');
+      document.getElementById('inspectorIncomingCount').textContent = incoming.length;
+      document.getElementById('inspectorOutgoingCount').textContent = outgoing.length;
+      document.getElementById('inspectorImportsList').innerHTML = outgoing.length ? outgoing.map(e => `<button type="button" data-jump-id="${e.to}" class="jump-node-btn w-full flex items-center justify-between px-2 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant/30 hover:border-dark-secondary/60 text-left"><span class="font-mono text-mono-xs text-dark-on-surface truncate">${e.to}</span><span class="font-mono text-mono-xs text-dark-outline">${e.label}</span></button>`).join('') : `<div class="text-body-sm text-dark-outline italic">No outgoing imports</div>`;
+      document.getElementById('inspectorExportsList').innerHTML = node.exports.map(sym => `<div class="px-2 py-1 rounded bg-dark-surface-container-lowest border border-dark-outline-variant/30 font-mono text-mono-xs text-dark-secondary truncate">${sym}</div>`).join('');
+      document.getElementById('inspectorConnectedList').innerHTML = incoming.length ? incoming.map(e => `<button type="button" data-jump-id="${e.from}" class="jump-node-btn w-full flex items-center justify-between px-2 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant/30 hover:border-dark-secondary/60 text-left"><span class="font-mono text-mono-xs text-dark-on-surface truncate">${e.from}</span><span class="material-symbols-outlined text-[14px] text-dark-outline">arrow_forward</span></button>`).join('') : `<div class="text-body-sm text-dark-outline italic">Root entry point</div>`;
+      document.getElementById('inspectorTestsList').innerHTML = tests.length ? tests.map(e => `<button type="button" data-jump-id="${e.from}" class="jump-node-btn w-full flex items-center justify-between px-2 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant/30 hover:border-dark-secondary/60 text-left"><span class="flex items-center gap-1.5 min-w-0"><span class="material-symbols-outlined text-[14px] text-status-success">check_circle</span><span class="font-mono text-mono-xs text-dark-on-surface truncate">${e.from}</span></span><span class="font-label text-label-sm text-dark-outline">Unit</span></button>`).join('') : `<div class="text-body-sm text-dark-outline italic">No direct test mapped</div>`;
+      document.querySelectorAll('.jump-node-btn').forEach(btn => btn.addEventListener('click', () => selectNode(btn.dataset.jumpId)));
+    }
+
+    function selectNode(id) { state.selectedId = id; renderFileTree(); renderNodes(); renderEdges(); renderMinimap(); renderInspector(); }
+
+    let dragTarget = null, dragOffset = { x: 0, y: 0 }, didDrag = false;
+    function startNodeDrag(e) { e.stopPropagation(); const node = getNode(e.currentTarget.dataset.nodeId); dragTarget = node; didDrag = false; dragOffset = { x: e.clientX / state.zoom - node.x, y: e.clientY / state.zoom - node.y }; window.addEventListener('mousemove', onNodeDrag); window.addEventListener('mouseup', stopNodeDrag); }
+    function onNodeDrag(e) { if (!dragTarget) return; didDrag = true; dragTarget.x = Math.max(20, Math.round(e.clientX / state.zoom - dragOffset.x)); dragTarget.y = Math.max(40, Math.round(e.clientY / state.zoom - dragOffset.y)); renderNodes(); renderEdges(); renderMinimap(); }
+    function stopNodeDrag() { if (dragTarget && !didDrag) selectNode(dragTarget.id); dragTarget = null; window.removeEventListener('mousemove', onNodeDrag); window.removeEventListener('mouseup', stopNodeDrag); }
+
+    const viewport = document.getElementById('graphViewport'), transformLayer = document.getElementById('graphTransformLayer');
+    let isPanning = false, panStart = { x: 0, y: 0 };
+    function applyTransform() { transformLayer.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`; document.getElementById('zoomLevelText').textContent = `${Math.round(state.zoom * 100)}%`; }
+    viewport.addEventListener('mousedown', (e) => { if (e.target.closest('.graph-node')) return; isPanning = true; panStart = { x: e.clientX - state.panX, y: e.clientY - state.panY }; });
+    window.addEventListener('mousemove', (e) => { if (!isPanning) return; state.panX = e.clientX - panStart.x; state.panY = e.clientY - panStart.y; applyTransform(); });
+    window.addEventListener('mouseup', () => { isPanning = false; });
+
+    document.getElementById('zoomInBtn').addEventListener('click', () => { state.zoom = Math.min(1.5, +(state.zoom + 0.1).toFixed(2)); applyTransform(); });
+    document.getElementById('zoomOutBtn').addEventListener('click', () => { state.zoom = Math.max(0.6, +(state.zoom - 0.1).toFixed(2)); applyTransform(); });
+    document.getElementById('fitScreenBtn').addEventListener('click', () => { state.zoom = 1; state.panX = 36; state.panY = 16; applyTransform(); });
+    document.getElementById('resetLayoutBtn').addEventListener('click', () => { NODES.forEach(n => { n.x = initialPositions[n.id].x; n.y = initialPositions[n.id].y; }); state.zoom = 1; state.panX = 36; state.panY = 16; applyTransform(); renderNodes(); renderEdges(); renderMinimap(); });
+    document.getElementById('autoLayoutBtn').addEventListener('click', () => { NODES.forEach((n, idx) => { n.x = initialPositions[n.id].x + (idx % 2 === 0 ? 0 : 8); n.y = initialPositions[n.id].y; }); renderNodes(); renderEdges(); renderMinimap(); });
+    document.getElementById('toggleLabelsBtn').addEventListener('click', (e) => { state.showLabels = !state.showLabels; e.currentTarget.classList.toggle('bg-dark-primary-container/30', state.showLabels); renderEdges(); });
+    document.getElementById('toggleMinimapBtn').addEventListener('click', (e) => { state.showMinimap = !state.showMinimap; document.getElementById('minimapContainer').classList.toggle('hidden', !state.showMinimap); });
+    document.getElementById('toggleFullscreenBtn').addEventListener('click', () => { document.getElementById('leftSidebar').classList.toggle('hidden'); document.getElementById('rightSidebar').classList.toggle('hidden'); });
+    document.getElementById('edgeTypeFilter').addEventListener('change', (e) => { state.edgeFilter = e.target.value; renderEdges(); });
+
+    const modeStandardBtn = document.getElementById('modeStandardBtn'), modeImpactBtn = document.getElementById('modeImpactBtn');
+    function setImpactMode(enabled) {
+      state.impactMode = enabled;
+      modeImpactBtn.className = enabled ? 'flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full font-label text-label-md bg-dark-secondary text-dark-on-secondary font-semibold transition-colors whitespace-nowrap' : 'flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap';
+      modeStandardBtn.className = !enabled ? 'flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full font-label text-label-md bg-dark-secondary text-dark-on-secondary font-semibold transition-colors whitespace-nowrap' : 'flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors whitespace-nowrap';
+      document.getElementById('impactSummaryPanel').classList.toggle('hidden', !enabled);
+      document.getElementById('impactLegend').classList.toggle('hidden', !enabled);
+      if (enabled) state.selectedId = 'AuthService.ts';
+      renderFileTree(); renderNodes(); renderEdges(); renderMinimap(); renderInspector();
+    }
+    modeStandardBtn.addEventListener('click', () => setImpactMode(false));
+    modeImpactBtn.addEventListener('click', () => setImpactMode(true));
+
+    document.querySelectorAll('.filter-pill').forEach(btn => btn.addEventListener('click', () => {
+      state.categoryFilter = btn.dataset.filter;
+      document.querySelectorAll('.filter-pill').forEach(b => {
+        const active = b.dataset.filter === state.categoryFilter;
+        b.className = `filter-pill px-2 py-0.5 rounded-full font-label text-label-sm ${active ? 'bg-dark-secondary text-dark-on-secondary font-medium' : 'bg-dark-surface-container text-dark-on-surface-variant hover:bg-dark-surface-container-high'}`;
+      });
+      renderFileTree();
+    }));
+
+    document.getElementById('treeSearchInput').addEventListener('input', (e) => { state.searchQuery = e.target.value; renderFileTree(); });
+    document.getElementById('globalSearchInput').addEventListener('input', (e) => { state.searchQuery = e.target.value; renderFileTree(); });
+
+    applyTransform(); renderFileTree(); renderNodes(); renderEdges(); renderMinimap(); renderInspector();
+  </script>
+
+
+</body></html>

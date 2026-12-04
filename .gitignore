@@ -1,0 +1,76 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.so
+.env
+venv/
+.venv/
+ENV/
+
+# SQLite databases (auto-created, do not commit)
+*.db
+*.sqlite
+*.sqlite3
+
+# Node.js / Frontend
+node_modules/
+frontend/dist/
+frontend/build/
+.npm
+
+# Vite
+frontend/.vite/
+
+# TypeScript
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.idea/
+.vscode/settings.json
+*.code-workspace
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test artifacts
+.pytest_cache/
+.coverage
+coverage/
+htmlcov/
+*.lcov
+
+# Keep .kiro tracked
+!.kiro/
+# Kiro / FreeBuff IDE metadata (not application code)
+.freebuff/
+
+# Backup files
+*.bak
+# Prevent test ZIP artifacts in public assets
+frontend/public/assets/*.zip
+frontend/dist/assets/*.zip
