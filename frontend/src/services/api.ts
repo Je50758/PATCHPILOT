@@ -4,7 +4,7 @@ import type {
   ImpactSummary, ArchitectureInsights, HealthResponse,
 } from '../types/api';
 
-const BASE = '/api';
+const BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
 const client = axios.create({
   baseURL: BASE,
